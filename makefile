@@ -21,8 +21,6 @@ PACMAN_PACKAGES := \
 	wireplumber \
 	pavucontrol
 
-.PHONY: install dependencies bashrc hypr hyprlock rofi silentsddm waybar-cava kitty
-
 #############
 # Essencial Build
 #############
@@ -31,9 +29,10 @@ dependencies:
 	sudo pacman -S --needed --noconfirm hyprland git base-devel
 	sudo pacman -S --needed --noconfirm $(PACMAN_PACKAGES)
 
-        rm -rf /tmp/yay && \
-        git clone https://aur.archlinux.org/yay.git /tmp/yay && \
-                cd /tmp/yay && makepkg -si --needed --noconfirm
+# yay not used in this project anymore
+#        rm -rf /tmp/yay && \
+#        git clone https://aur.archlinux.org/yay.git /tmp/yay && \
+#                cd /tmp/yay && makepkg -si --needed --noconfirm
 
 #############
 # Packages with configs
@@ -57,10 +56,37 @@ waypaper:
 	$(MAKE) -f $(SCH)/waypaper/makefile waypaper
 kitty:
 	$(MAKE) -f $(SCH)/kitty/makefile kitty
+skwd-wall:
+	$(MAKE) -f $(SCH)/skwd-wall/makefile skwd-wall
+#quickshell:
+#	$(MAKE) -f $(SCH)/quickshell/makefile quickshell
 
 #############
 # Installing
 #############
 
-install: dependencies bashrc hypr hyprlock hypridle rofi silentsddm waybar-cava kitty
+install: \
+		dependencies \
+		bashrc \
+		kitty \
+		hypr \
+		hyprlock \
+		hypridle \
+		rofi \
+		silentsddm \
+		skwd-wall \
+		waybar-cava
+#   quickshell
 
+.PHONY: \
+	install \
+	dependencies \
+	bashrc \
+	hypr \
+	hyprlock \
+	rofi \
+	silentsddm \
+	kitty \
+	skwd-wall \
+	waybar-cava
+#	quickshell
